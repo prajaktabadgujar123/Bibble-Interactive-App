@@ -1,0 +1,257 @@
+.bibble-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bibble-character {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.bibble-character:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.bibble-face {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #ff69b4;
+}
+
+.bibble-eyes {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 5px;
+}
+
+.eye {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #000;
+  position: relative;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+}
+
+.bibble-mouth {
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.bibble-cheeks {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.cheek {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffb6c1;
+  opacity: 0.7;
+}
+
+.left-cheek {
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.right-cheek {
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wings {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wing {
+  position: absolute;
+  width: 40px;
+  height: 60px;
+  background: linear-gradient(135deg, #e6e6fa, #dda0dd);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid #9370db;
+}
+
+.left-wing {
+  left: -30px;
+  top: 20px;
+  transform-origin: right center;
+}
+
+.right-wing {
+  right: -30px;
+  top: 20px;
+  transform-origin: left center;
+}
+
+.tail {
+  position: absolute;
+  bottom: -20px;
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(135deg, #98fb98, #90ee90);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid #32cd32;
+  transform-origin: top center;
+}
+
+.mood-indicator {
+  position: absolute;
+  top: -40px;
+  font-size: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.sparkles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 20px;
+  color: #ffd700;
+  filter: drop-shadow(0 0 5px #ffd700);
+}
+
+.flying-trail {
+  position: absolute;
+  font-size: 16px;
+  color: #ffd700;
+  filter: drop-shadow(0 0 3px #ffd700);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Mood-based color transitions */
+.bibble-character {
+  transition: background-color 0.5s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .bibble-character {
+    width: 100px;
+    height: 100px;
+  }
+
+  .bibble-face {
+    width: 70px;
+    height: 70px;
+  }
+
+  .wing {
+    width: 35px;
+    height: 50px;
+  }
+
+  .left-wing {
+    left: -25px;
+  }
+
+  .right-wing {
+    right: -25px;
+  }
+}
+
+/* Animation keyframes for special effects */
+@keyframes sparkle {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Hover effects */
+.bibble-character:hover .wing {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+.bibble-character:hover .tail {
+  animation: bounce 1s ease-in-out infinite;
+}
